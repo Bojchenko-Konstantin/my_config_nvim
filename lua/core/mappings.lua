@@ -22,3 +22,15 @@ vim.keymap.set('n', '<c-l>', ':wincmd l<CR>', { desc = 'Перейти к окн
 vim.keymap.set('n', '|', ':vsplit<CR>', { desc = 'Разделить окно вертикально' })
 vim.keymap.set('n', '\\', ':split<CR>', { desc = 'Разделить окно горизонтально' })
 
+-- Neo-tree
+vim.keymap.set('n', '<leader>E', ':Neotree left toggle reveal<CR>', { desc = 'Боковая панель файлов' })
+vim.keymap.set('n', '<leader>e', ':Neotree float toggle reveal<CR>', { desc = 'Плавающая панель файлов' })
+
+-- BufferLine
+vim.keymap.set('n', '<Tab>', ':BufferLineCycleNext<CR>', { desc = 'Переключиться на следующий буфер' })
+vim.keymap.set('n', '<s-Tab>', ':BufferLineCyclePrev<CR>', { desc = 'Переключиться на предыдущий буфер' })
+vim.keymap.set('n', '<leader>x', ':BufferLinePickClose<CR>', { desc = 'Выбрать вкладку для закрытия' })
+vim.keymap.set('n', '<c-x>', ':BufferLineCloseOthers<CR>', { desc = 'Закрыть все вкладки кроме текущей' })
+
+-- Базовый маппинг для go-to-definition
+vim.keymap.set('n', 'gd', '<cmd>lua vim.lsp.buf.definition()<CR>', { noremap = true, silent = true, desc = 'Перейти к определению' })
