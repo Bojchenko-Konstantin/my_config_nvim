@@ -34,3 +34,6 @@ vim.keymap.set('n', '<c-x>', ':BufferLineCloseOthers<CR>', { desc = 'Закры�
 
 -- Базовый маппинг для go-to-definition
 vim.keymap.set('n', 'gd', '<cmd>lua vim.lsp.buf.definition()<CR>', { noremap = true, silent = true, desc = 'Перейти к определению' })
+
+-- Переименование символа через LSP с использованием dressing.nvim
+vim.keymap.set('n', '<leader>cr', '<cmd>lua vim.lsp.buf.rename()<CR>', { desc = 'Переименовать символ (LSP)' })
