@@ -73,6 +73,21 @@ vim.opt.mousefocus = true -- Автоматически фокусировать
 
 -- Буфер обмена
 vim.opt.clipboard = "unnamedplus" -- Использовать системный буфер обмена (Ctrl+C/Ctrl+V)
+-- В WSL работаем с буфером Windows напрямую через win32yank (без WSLg)
+if vim.fn.has("wsl") == 1 and vim.fn.executable("win32yank.exe") == 1 then
+	vim.g.clipboard = {
+		name = "win32yank-wsl",
+		copy = {
+			["+"] = "win32yank.exe -i --crlf",
+			["*"] = "win32yank.exe -i --crlf",
+		},
+		paste = {
+			["+"] = "win32yank.exe -o --lf",
+			["*"] = "win32yank.exe -o --lf",
+		},
+		cache_enabled = 0,
+	}
+end
 
 -- Настройки отступов
 vim.opt.shiftwidth = 4 -- Размер отступа при использовании >> и <<

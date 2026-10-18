@@ -64,17 +64,12 @@ return {
 
 		-- Инициализация treesitter и плагина
 		config = function(_, opts)
-			-- Настройка treesitter (обязательно для работы плагина)
-			require("nvim-treesitter.configs").setup({
-				ensure_installed = {
-					"python", -- Для парсинга Python кода
-					"xml", -- Для обработки pytest отчетов
-					"bash", -- Для выполнения shell команд
-				},
-				auto_install = true, -- Автоматически устанавливать недостающие парсеры
-				highlight = {
-					enable = true, -- Включаем подсветку синтаксиса
-				},
+			-- Парсеры treesitter (обязательно для работы плагина).
+			-- Подсветка и автоустановка остальных парсеров — в lua/plugins/treesitter.lua.
+			require("nvim-treesitter").install({
+				"python", -- Для парсинга Python кода
+				"xml", -- Для обработки pytest отчетов
+				"bash", -- Для выполнения shell команд
 			})
 
 			-- Запуск pytest плагина с нашими настройками

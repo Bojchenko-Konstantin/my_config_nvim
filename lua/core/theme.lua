@@ -335,8 +335,8 @@ end
 M.pick = M.pick_telescope
 
 function M.setup()
-	-- Применяем сохранённую тему (или oldbook по умолчанию).
-	M.set(load_saved() or "oldbook", true)
+	-- Применяем сохранённую тему (или kanagawa-wave по умолчанию).
+	M.set(load_saved() or "kanagawa-wave", true)
 
 	vim.api.nvim_create_user_command("Theme", function(opts)
 		if opts.args ~= "" then
